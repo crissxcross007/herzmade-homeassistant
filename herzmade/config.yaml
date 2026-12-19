@@ -1,5 +1,5 @@
 name: Herzmade WhatsApp
-version: "1.1.0"
+version: "1.1.1"
 slug: herzmade_whatsapp
 description: "Prüft Whapi alle fünf Minuten. Startet im reinen Prüfmodus."
 arch:

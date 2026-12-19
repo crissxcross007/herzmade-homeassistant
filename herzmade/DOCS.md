@@ -4,7 +4,7 @@ Nach der Installation in Home Assistant die Konfiguration öffnen. Die Angaben w
 
 - **whapi_token** enthält den eigenen Whapi-Zugang ohne das Wort Bearer.
 - **quelle** ist die mit Whapi verbundene WhatsApp-Nummer.
-- **ziel** ist die private Nummer, die Weiterleitungen bekommen soll. Beide Rufnummern mit Landesvorwahl ohne Plus, Leerzeichen oder führende nationale Null eintragen.
+- **ziel** ist die private Nummer, die Weiterleitungen bekommen soll. Deutsche Mobilnummern können mit 015, 016 oder 017 beginnen. Internationales Format mit Landesvorwahl, + oder 00 ist ebenfalls möglich. Bei internationaler Eingabe die nationale Null weglassen. In YAML beide Nummern in Anführungszeichen setzen.
 - **aktiv** bleibt für den ersten Test ausgeschaltet. **fehler_webhook** ist optional.
 
 Speichern und starten. Im Protokoll muss „Prüfmodus OK“ erscheinen. Das prüft das Quellkonto und den Zugriff auf die Verläufe. Die Inhaberschaft der Zielnummer lässt sich damit nicht prüfen. Vor dem Versand die Zielnummer kontrollieren.

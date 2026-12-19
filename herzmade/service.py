@@ -10,6 +10,19 @@ import relay
 DATA = Path('/data')
 INTERVAL = 300
 
+def phone(value, field):
+    relay.stage = field + ' (Rufnummer prüfen)'
+    digits = re.sub(r'[\s-]', '', str(value))
+    if digits.startswith('00'):
+        digits = digits[2:]
+    elif digits.startswith('+'):
+        digits = digits[1:]
+    elif re.fullmatch(r'01[567][0-9]{8,9}', digits):
+        digits = '49' + digits[1:]
+    if not re.fullmatch(r'[1-9][0-9]{6,14}', digits) or digits.startswith('490'):
+        raise ValueError()
+    return digits
+
 def tick():
     relay.stage = 'Konfiguration'
     opts = json.loads((DATA / 'options.json').read_text())
@@ -17,9 +30,12 @@ def tick():
     if not relay.token:
         raise ValueError()
     dry = opts.get('aktiv') is not True
-    src, dst = (str(opts.get(key,'')).strip() for key in ('quelle','ziel'))
-    if src == dst or not all(re.fullmatch(r'[1-9][0-9]{6,14}',n) for n in (src,dst)):
+    src = phone(opts.get('quelle', ''), 'Quelle')
+    dst = phone(opts.get('ziel', ''), 'Ziel')
+    relay.stage = 'Konfiguration (Quelle und Ziel müssen verschieden sein)'
+    if src == dst:
         raise ValueError()
+    relay.stage = 'Konfiguration'
     relay.SOURCE, relay.DEST, relay.JID = src, dst, dst+'@s.whatsapp.net'
     pair = hashlib.sha256((src+'>'+dst).encode()).hexdigest()
     mark = DATA / ('state-'+pair)

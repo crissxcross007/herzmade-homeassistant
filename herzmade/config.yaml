@@ -1,0 +1,25 @@
+name: Herzmade WhatsApp
+version: "1.1.0"
+slug: herzmade_whatsapp
+description: "Prüft Whapi alle fünf Minuten. Startet im reinen Prüfmodus."
+arch:
+  - aarch64
+  - amd64
+  - armv7
+startup: application
+boot: auto
+init: true
+options:
+  quelle: ""
+  ziel: ""
+  nachholen_minuten: 0
+  whapi_token: ""
+  aktiv: false
+  fehler_webhook: ""
+schema:
+  quelle: str
+  ziel: str
+  nachholen_minuten: "int(0,10080)"
+  whapi_token: password
+  aktiv: bool
+  fehler_webhook: "str?"
